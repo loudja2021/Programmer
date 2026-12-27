@@ -36,8 +36,8 @@ data class ApiSettings(
         githubToken.isNotBlank() && parseRepo(githubRepo) != null
 
     companion object {
-        const val DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
-        const val DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+        const val DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+        const val DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
         const val DEFAULT_OPENROUTER_MODEL = "openrouter/auto"
 
         fun parseRepo(raw: String): Pair<String, String>? {
@@ -132,7 +132,6 @@ data class HistoryEntry(
 )
 
 // Phase 3: GitHub Actions Build & APK download models
-
 data class WorkflowInfo(
     val id: Long,
     val name: String,
