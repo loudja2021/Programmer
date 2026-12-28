@@ -37,6 +37,7 @@ import com.programmer.assistant.ui.screens.HistoryScreen
 import com.programmer.assistant.ui.screens.HomeScreen
 import com.programmer.assistant.ui.screens.RepoScreen
 import com.programmer.assistant.ui.screens.SettingsScreen
+import com.programmer.assistant.ui.theme.CardWhite
 import com.programmer.assistant.ui.theme.NavyPrimary
 import com.programmer.assistant.ui.theme.ProgrammerTheme
 
@@ -86,7 +87,7 @@ private fun ProgrammerRoot(viewModel: MainViewModel = viewModel()) {
                         fontWeight = FontWeight.Bold
                     )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = NavyPrimary)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = CardWhite)
             )
         },
         bottomBar = {
