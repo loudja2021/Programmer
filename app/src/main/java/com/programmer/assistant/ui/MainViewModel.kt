@@ -306,7 +306,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun clearAttachedFile() {
-        it.copy(attachedFile = null, attachedFiles = emptyList())
+                _uiState.update { it.copy(attachedFile = null, attachedFiles = emptyList()) }
     }
 
     fun prepareUploadForCodeBlock(block: ResponseBlock.CodeBlock) {
