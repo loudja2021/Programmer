@@ -54,6 +54,7 @@ data class MainUiState(
     val repoError: String? = null,
     val openedRepoFile: GitHubFileContent? = null,
     val attachedFile: GitHubFileContent? = null,
+    val attachedFiles: List<GitHubFileContent> = emptyList(),
     val pendingUpload: PendingUpload? = null,
     val isUploadingFile: Boolean = false,
     val uploadNotice: String? = null,
@@ -98,8 +99,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (_uiState.value.isSending) return
 
         val settings = _uiState.value.settings
-        val attached = _uiState.value.attachedFile
-        val extraContext = attached?.let { file ->
+        val attachedFiles = _uiState.value.attachedFiles
+        val extraContext = attachedFiles.takeIf { it.isNotEmpty() }?.joinToString("\n\n") { file ->
             "المسار: ${file.path}\n```\n${file.content}\n```"
         }
 
@@ -298,13 +299,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update {
             it.copy(
                 attachedFile = file,
+                attachedFiles = (it.attachedFiles.filterNot { f -> f.path == file.path } + file),
                 openedRepoFile = null
             )
         }
     }
 
     fun clearAttachedFile() {
-        _uiState.update { it.copy(attachedFile = null) }
+        it.copy(attachedFile = null, attachedFiles = emptyList())
     }
 
     fun prepareUploadForCodeBlock(block: ResponseBlock.CodeBlock) {
