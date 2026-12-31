@@ -270,6 +270,7 @@ fun CodeBlockCard(
                     Text(text = "إصلاح خطأ", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
+          }
         }
         if (showFixDialog) {
             AlertDialog(
