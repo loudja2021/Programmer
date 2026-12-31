@@ -248,7 +248,7 @@ fun CodeBlockCard(
                 }
             }
         }
-    }
+    
             if (onRequestCodeFix != null) {
             Row(
                 modifier = Modifier
