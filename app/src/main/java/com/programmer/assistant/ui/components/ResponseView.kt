@@ -81,7 +81,7 @@ fun ResponseView(
                 is ResponseBlock.TextBlock -> ExplanationCard(text = block.text)
                 is ResponseBlock.CodeBlock -> CodeBlockCard(
                     block = block,
-                    onUploadToGitHub = onUploadToGitHub٫
+                    onUploadToGitHub = onUploadToGitHub,
                     onRequestCodeFix = onRequestCodeFix 
                 )
             }
