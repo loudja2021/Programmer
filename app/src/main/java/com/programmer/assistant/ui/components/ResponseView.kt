@@ -19,6 +19,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -112,7 +116,9 @@ fun CodeBlockCard(
 ) {
     val clipboard = LocalClipboardManager.current
     var copied by remember { mutableStateOf(false) }
-
+    
+    var showFixDialog by remember { mutableStateOf(false) }
+    var errorText by remember { mutableStateOf("") }
     LaunchedEffect(copied) {
         if (copied) {
             delay(2000)
@@ -244,4 +250,54 @@ fun CodeBlockCard(
             }
         }
     }
+            if (onRequestCodeFix != null) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(CodeHeaderBackground)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.End
+            ) {
+                FilledTonalButton(
+                    onClick = { showFixDialog = true },
+                    shape = RoundedCornerShape(10.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Build,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(text = "إصلاح خطأ", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+        if (showFixDialog) {
+            AlertDialog(
+                onDismissRequest = { showFixDialog = false },
+                title = { Text(text = "الصق رسالة الخطأ") },
+                text = {
+                    OutlinedTextField(
+                        value = errorText,
+                        onValueChange = { errorText = it },
+                        placeholder = { Text(text = "e: file.kt:10:5 ...") },
+                        modifier = Modifier.fillMaxWidth(),
+                        minLines = 4
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        enabled = errorText.isNotBlank(),
+                        onClick = {
+                            onRequestCodeFix?.invoke(block.filePath ?: "", block.code, errorText)
+                            showFixDialog = false
+                            errorText = ""
+                        }
+                    ) { Text(text = "إرسال للإصلاح") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showFixDialog = false }) { Text(text = "إلغاء") }
+                }
+            )
+        }
 }
