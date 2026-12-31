@@ -62,6 +62,7 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onClearAttachedFile: () -> Unit,
     onUploadCodeBlock: (com.programmer.assistant.data.ResponseBlock.CodeBlock) -> Unit,
+    onRequestCodeFix: (String, String, String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val scroll = rememberScrollState()
@@ -321,7 +322,8 @@ fun HomeScreen(
             )
             ResponseView(
                 markdown = response,
-                onUploadToGitHub = onUploadCodeBlock
+                onUploadToGitHub = onUploadCodeBlock,
+                onRequestCodeFix = onRequestCodeFix
             )
         } ?: run {
             if (!state.isSending && state.errorMessage == null) {
