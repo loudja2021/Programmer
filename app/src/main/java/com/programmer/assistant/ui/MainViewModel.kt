@@ -163,7 +163,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
         }
     }
+   fun requestCodeFix(language: String, code: String, output: String) {
+    val fixPrompt = "صحّح الكود التالي بلغة " + language +
+        ". اشرح سبب الخطأ باختصار بالعربية، ثم أعطني الكود المصحح كاملًا.\n\n" +
+        "الكود:\n" + code +
+        "\n\nنتيجة التشغيل أو الخطأ:\n" + output
 
+    _uiState.update { it.copy(prompt = fixPrompt) }
+    sendPrompt()
+}
+ 
     fun deleteHistoryEntry(id: String) {
         val updated = historyStore.delete(id)
         _uiState.update { it.copy(history = updated) }
