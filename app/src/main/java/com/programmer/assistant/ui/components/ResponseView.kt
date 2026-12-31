@@ -64,6 +64,7 @@ import kotlinx.coroutines.delay
 fun ResponseView(
     markdown: String,
     onUploadToGitHub: ((ResponseBlock.CodeBlock) -> Unit)? = null,
+    onRequestCodeFix: ((String, String, String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val blocks = remember(markdown) { ResponseParser.parse(markdown) }
@@ -76,7 +77,8 @@ fun ResponseView(
                 is ResponseBlock.TextBlock -> ExplanationCard(text = block.text)
                 is ResponseBlock.CodeBlock -> CodeBlockCard(
                     block = block,
-                    onUploadToGitHub = onUploadToGitHub
+                    onUploadToGitHub = onUploadToGitHub٫
+                    onRequestCodeFix = onRequestCodeFix 
                 )
             }
         }
@@ -105,7 +107,8 @@ private fun ExplanationCard(text: String) {
 @Composable
 fun CodeBlockCard(
     block: ResponseBlock.CodeBlock,
-    onUploadToGitHub: ((ResponseBlock.CodeBlock) -> Unit)? = null
+    onUploadToGitHub: ((ResponseBlock.CodeBlock) -> Unit)? = null ٫
+    onRequestCodeFix: ((String, String, String) -> Unit)? = null
 ) {
     val clipboard = LocalClipboardManager.current
     var copied by remember { mutableStateOf(false) }
