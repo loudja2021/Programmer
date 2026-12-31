@@ -193,8 +193,7 @@ fun CodeBlockCard(
         // Code body explicitly LTR with line numbers
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             val hScroll = rememberScrollState()
-            val lines = remember(block.code) { block.code.split("\n") }
-            SelectionContainer {
+                val lines = remember(block.code) { block.code.lines() }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
