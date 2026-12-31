@@ -271,7 +271,7 @@ fun CodeBlockCard(
                 }
             }
           }
-        }
+        
         if (showFixDialog) {
             AlertDialog(
                 onDismissRequest = { showFixDialog = false },
