@@ -133,6 +133,7 @@ private fun ProgrammerRoot(viewModel: MainViewModel = viewModel()) {
                 },
                 onClearAttachedFile = viewModel::clearAttachedFile,
                 onUploadCodeBlock = viewModel::prepareUploadForCodeBlock,
+                onRequestCodeFix = viewModel::requestCodeFix,
                 modifier = Modifier.padding(innerPadding)
             )
             AppTab.REPO -> RepoScreen(
