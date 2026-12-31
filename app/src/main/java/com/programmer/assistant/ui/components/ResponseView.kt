@@ -111,7 +111,7 @@ private fun ExplanationCard(text: String) {
 @Composable
 fun CodeBlockCard(
     block: ResponseBlock.CodeBlock,
-    onUploadToGitHub: ((ResponseBlock.CodeBlock) -> Unit)? = null ٫
+    onUploadToGitHub: ((ResponseBlock.CodeBlock) -> Unit)? = null,
     onRequestCodeFix: ((String, String, String) -> Unit)? = null
 ) {
     val clipboard = LocalClipboardManager.current
