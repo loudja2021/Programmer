@@ -89,6 +89,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun onPromptChanged(value: String) {
         _uiState.update { it.copy(prompt = value) }
     }
+        fun requestCodeFix(filePath: String, code: String, error: String) {
+        if (_uiState.value.isSending) return
+        val fixPrompt = buildString {
+            appendLine("أصلح خطأ البناء التالي في هذا الملف، وأعد الملف كاملا مصححا في كتلة كود واحدة مع مسار الملف، دون حذف أي جزء منه.")
+            appendLine()
+            appendLine("الملف: $filePath")
+            appendLine()
+            appendLine("رسالة الخطأ:")
+            appendLine(error)
+            appendLine()
+            appendLine("الكود الحالي:")
+            appendLine(code)
+        }
+        _uiState.update { it.copy(prompt = fixPrompt) }
+        sendPrompt()
+    }
 
     fun sendPrompt() {
         val currentPrompt = _uiState.value.prompt.trim()
